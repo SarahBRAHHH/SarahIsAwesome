@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarah — Personal Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0a0f;
+      --bg2:       #111118;
+      --bg3:       #18181f;
+      --border:    rgba(255,255,255,0.07);
+      --border2:   rgba(255,255,255,0.13);
+      --text:      #e8e6f0;
+      --muted:     #7a788a;
+      --accent:    #c8a96e;
+      --accent2:   #9b7fd4;
+      --accent3:   #5eafc6;
+      --danger:    #e06b7a;
+      --serif:     'Playfair Display', Georgia, serif;
+      --sans:      'DM Sans', system-ui, sans-serif;
+      --mono:      'DM Mono', monospace;
+      --r:         8px;
+      --r-lg:      16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 40%, rgba(155,127,212,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(200,169,110,0.08) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; max-width: 820px; }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s ease forwards;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s ease forwards;
+    }
+
+    .hero h1 em { font-style: italic; color: var(--accent2); }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s ease forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.65s ease forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--accent); color: #0a0a0f; border: none; }
+    .btn-primary:hover { background: #d9bc85; transform: translateY(-2px); }
+
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border2); }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 1s ease forwards;
+    }
+
+    .hero-scroll span {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--accent2), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+    .about-text p { color: var(--muted); margin-bottom: 1.25rem; font-size: 1.05rem; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    .value-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+
+    .pill {
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border2);
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .pill:hover { border-color: var(--accent2); color: var(--accent2); background: rgba(155,127,212,0.07); }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover { border-color: var(--border2); }
+
+    .stat-number {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em; }
+
+    #skills { background: var(--bg2); padding: 6rem 0; }
+    #skills > .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 1.75rem;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .skill-card:hover { border-color: var(--accent2); transform: translateY(-4px); background: #1c1c26; }
+
+    .skill-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .skill-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+    .skill-bar-bg { height: 3px; background: var(--border2); border-radius: 99px; margin-top: 0.75rem; }
+
+    .skill-bar {
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent3));
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .skill-level { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-top: 0.4rem; }
+
+    .timeline-wrapper { position: relative; padding-left: 2.5rem; }
+
+    .timeline-line {
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent2), var(--accent3), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.5s ease;
+    }
+
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.5rem; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(200,169,110,0.2);
+      transform: translateX(-4px);
+      transition: all 0.3s;
+    }
+
+    .timeline-item:hover .timeline-dot { background: var(--accent2); box-shadow: 0 0 0 5px rgba(155,127,212,0.25); }
+
+    .timeline-date {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-title { font-weight: 500; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .timeline-place { font-size: 0.85rem; color: var(--accent2); margin-bottom: 0.6rem; }
+    .timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border2);
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .itl-filters { display: flex; gap: 0.6rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+
+    .itl-filter {
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--border2);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .itl-filter.active, .itl-filter:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+    .itl-filter[data-cat="academic"].active  { background: var(--accent);  border-color: var(--accent);  color: #0a0a0f; }
+    .itl-filter[data-cat="volunteer"].active { background: var(--accent3); border-color: var(--accent3); color: #0a0a0f; }
+    .itl-filter[data-cat="extracurricular"].active { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .itl-item { transition: all 0.4s ease; overflow: hidden; }
+    .itl-item.hidden { opacity: 0; max-height: 0; margin-bottom: 0; pointer-events: none; }
+
+    .cat-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 0.4rem; vertical-align: middle; }
+    .cat-dot.academic        { background: var(--accent); }
+    .cat-dot.volunteer       { background: var(--accent3); }
+    .cat-dot.award           { background: var(--accent2); }
+    .cat-dot.extracurricular { background: var(--danger); }
+
+    .resume-section { background: var(--bg2); padding: 6rem 0; }
+    .resume-section > .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+
+    .resume-embed {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .resume-placeholder-icon { font-size: 3rem; margin-bottom: 1.5rem; opacity: 0.3; }
+    .resume-placeholder-text { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--muted); }
+    .resume-placeholder-sub  { font-size: 0.9rem; color: var(--muted); opacity: 0.6; margin-bottom: 2rem; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+    .contact-big {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-big em { font-style: italic; color: var(--accent2); }
+
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover { border-color: var(--accent2); transform: translateX(4px); }
+
+    .contact-link-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-link-info  { display: flex; flex-direction: column; }
+    .contact-link-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.1rem; }
+    .contact-link-value { font-size: 0.9rem; font-weight: 500; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    footer p { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    .footer-links a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .divider { width: 100%; height: 1px; background: var(--border); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.15); }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.25rem; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Sarah</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#timeline">Journey</a></li>
+      <li><a href="#resume">Résumé</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Grade 9 · Munich International School · Work Experience Candidate 2027</p>
+      <h1>Hi, I'm<br><em>Sarah.</em></h1>
+      <p class="hero-desc">
+        Student. Volunteer. Creator. I bring curiosity, drive, and a genuine
+        love of learning to everything I do — inside the classroom and beyond.
+      </p>
+      <div class="hero-cta">
+        <a href="https://www.canva.com/design/DAGoQHxbsCs/kBGDOWlxFmR5eDdT0QBhsQ/view" class="btn btn-primary" target="_blank">View My Résumé ↗</a>
+        <a href="#timeline" class="btn btn-outline">My Journey</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <section id="about">
+    <p class="section-label">01 — About Me</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">More than<br>just grades.</h2>
+        <p>
+          I'm a Grade 9 student who believes that <strong>growth happens
+          outside the comfort zone.</strong> I believe in consistency when it comes to
+          learning new skills, whether in Art, Humanities, or beyond the classroom.
+        </p>
+        <p>
+          I'm passionate about <strong>making things</strong> — from digital design,
+          such as creating a book cover for <em>Driving the Alps</em> by Stefan Haenisch,
+          to participating in school-organised events. I value honesty, teamwork, and always
+          showing up prepared. My goal for my Grade 10 Work Experience is to apply these
+          values in a real professional environment.
+        </p>
+        <p>
+          Outside school, you'll find me practising my skills, connecting with
+          people, and building toward a future I'm genuinely excited about.
+        </p>
+        <div class="value-pills">
+          <span class="pill">Creative Thinker</span>
+          <span class="pill">Team Player</span>
+          <span class="pill">Self-Motivated</span>
+          <span class="pill">Detail-Oriented</span>
+          <span class="pill">Community-Minded</span>
+          <span class="pill">Fast Learner</span>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Years of Service as Action</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4+</div>
+          <div class="stat-label">Years in the MYP system</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">School platform meetings (Toddle)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Languages spoken fluently</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <div id="skills">
+    <div class="inner">
+      <p class="section-label">02 — Skills</p>
+      <h2 class="section-title">What I bring<br>to the table.</h2>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </div>
+
+  <section id="timeline">
+    <p class="section-label">03 — My Journey</p>
+    <h2 class="section-title">Achievements &amp;<br><em style="font-style:italic;color:var(--accent2)">milestones.</em></h2>
+
+    <div class="itl-filters">
+      <button class="itl-filter active" data-cat="all">All</button>
+      <button class="itl-filter" data-cat="academic">Academic</button>
+      <button class="itl-filter" data-cat="volunteer">Volunteer</button>
+      <button class="itl-filter" data-cat="extracurricular">Extracurricular</button>
+      <button class="itl-filter" data-cat="award">Award</button>
+    </div>
+
+    <div class="timeline-wrapper" id="timelineContainer">
+      <div class="timeline-line"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <div class="resume-section" id="resume">
+    <div class="inner">
+      <p class="section-label">04 — Résumé</p>
+      <h2 class="section-title" style="margin-bottom:2rem;">The full picture.</h2>
+
+      <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;">
+        <a href="https://www.canva.com/design/DAGoQHxbsCs/kBGDOWlxFmR5eDdT0QBhsQ/view" class="btn btn-primary" target="_blank">
+          View My Résumé ↗
+        </a>
+        <a href="resume.pdf" class="btn btn-outline" download>
+          ↓ Download PDF
+        </a>
+      </div>
+
+      <div class="resume-embed">
+        <div class="resume-placeholder-icon">📄</div>
+        <p class="resume-placeholder-text">Sarah Haenisch — Résumé</p>
+        <p class="resume-placeholder-sub">
+          Click <strong style="color:var(--text)">View My Résumé</strong> above to open it on Canva,
+          or <strong style="color:var(--text)">Download PDF</strong> to save a copy.<br><br>
+          To embed it directly on this page: export as PDF from Canva, name it
+          <code style="color:var(--accent);font-family:var(--mono);font-size:0.8rem;">resume.pdf</code>,
+          and place it in the same folder as this file.
+        </p>
+        <a href="https://www.canva.com/design/DAGoQHxbsCs/kBGDOWlxFmR5eDdT0QBhsQ/view" class="btn btn-outline" target="_blank">
+          Open Résumé ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="contact">
+    <p class="section-label">05 — Contact</p>
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-big">Let's work<br><em>together.</em></h2>
+        <p style="color:var(--muted);font-size:1rem;max-width:400px;">
+          I'm actively seeking my Grade 10 Work Experience placement for
+          June 2027. If you're open to hosting a motivated student, I'd love
+          to connect.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:sarah_haenisch@mis-munich.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <div class="contact-link-info">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">sarah_haenisch@mis-munich.com</span>
+          </div>
+        </a>
+        <a href="https://github.com/sarah" target="_blank" class="contact-link">
+          <div class="contact-link-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </div>
+          <div class="contact-link-info">
+            <span class="contact-link-label">GitHub</span>
+            <span class="contact-link-value">github.com/sarah</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/sarah" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          <div class="contact-link-info">
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">linkedin.com/in/sarah</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2027 Sarah Haenisch · Built with HTML, CSS &amp; JavaScript</p>
+    <div class="footer-links">
+      <a href="#home">Back to top ↑</a>
+      <a href="bibliography.html">Bibliography</a>
+      <a href="code-review.html">Code Review</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── SKILLS ─────────────────────────────────────────────── */
+    const skills = [
+      { icon: '💻', name: 'Web Development',  level: 'Beginner',     pct: 10,  desc: 'HTML, CSS, JavaScript' },
+      { icon: '🎨', name: 'Graphic Design',   level: 'Proficient',   pct: 60,  desc: 'Canva, Procreate' },
+      { icon: '📊', name: 'Microsoft Office', level: 'Proficient',   pct: 70,  desc: 'Word, Excel, PowerPoint' },
+      { icon: '🤝', name: 'Communication',    level: 'Strong',       pct: 90,  desc: 'Written & verbal' },
+      { icon: '🧩', name: 'Problem Solving',  level: 'Strong',       pct: 85,  desc: 'Critical thinking' },
+      { icon: '🌙', name: 'Arabic',           level: 'Intermediate', pct: 40,  desc: 'Reading, writing & speaking' },
+      { icon: '🇩🇪', name: 'German',          level: 'Fluent',       pct: 95,  desc: 'Native-level fluency' },
+      { icon: '🇬🇧', name: 'English',         level: 'Fluent',       pct: 100, desc: 'Full professional proficiency' },
+    ];
+
+    const skillsGrid = document.getElementById('skillsGrid');
+    skills.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'skill-card';
+      card.innerHTML = `
+        <div class="skill-icon">${s.icon}</div>
+        <div class="skill-name">${s.name}</div>
+        <div style="font-size:0.8rem;color:var(--muted)">${s.desc}</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-pct="${s.pct}"></div></div>
+        <div class="skill-level">${s.level} · ${s.pct}%</div>
+      `;
+      skillsGrid.appendChild(card);
+    });
+
+    const skillObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-bar').forEach(bar => {
+            bar.style.width = bar.dataset.pct + '%';
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    skillObserver.observe(skillsGrid);
+
+
+    /* ── TIMELINE ───────────────────────────────────────────── */
+    const events = [
+      {
+        year: '2025–26',
+        title: 'Grade 9',
+        place: 'Munich International School · Academic',
+        cat: 'academic',
+        desc: 'Excelling in Art, Humanities and Language — consistently applying creative thinking and analytical skills across all subjects.',
+        tags: ['academics', 'art', 'humanities'],
+      },
+      {
+        year: '2024–25',
+        title: 'House Captain',
+        place: 'Munich International School · Leadership',
+        cat: 'extracurricular',
+        desc: 'Helped organise school-wide events such as Spirit Week in Grade 8, demonstrating leadership and teamwork skills.',
+        tags: ['leadership', 'events', 'teamwork'],
+      },
+      {
+        year: '2024',
+        title: 'New York Times Competition — Runners Up',
+        place: 'New York Times · Award',
+        cat: 'award',
+        desc: 'Ranked in the top 30 out of 5,000+ contestants in a prestigious international writing and art competition.',
+        tags: ['writing', 'art', 'award'],
+      },
+      {
+        year: '2025–26',
+        title: 'Learning Support Volunteer — Middle School Drama',
+        place: 'Munich International School · Volunteer',
+        cat: 'volunteer',
+        desc: 'Volunteered 3+ hours supporting middle school students in Drama class through organising games and class activities.',
+        tags: ['volunteering', 'community', 'empathy'],
+      },
+      {
+        year: '2024–25',
+        title: 'School Debate Team',
+        place: 'Munich International School · Extracurricular',
+        cat: 'extracurricular',
+        desc: '1.5 hours of practice twice a week, developing public speaking and persuasive argumentation skills.',
+        tags: ['public speaking', 'critical thinking'],
+      },
+      {
+        year: '2024–25',
+        title: 'Grade 8 Art Award',
+        place: 'Munich International School · Award',
+        cat: 'award',
+        desc: 'Recognised for outstanding efforts in Art class and additional volunteer work towards the end of the school year.',
+        tags: ['art', 'award', 'dedication'],
+      },
+    ];
+
+    const catColors = {
+      academic:        'var(--accent)',
+      volunteer:       'var(--accent3)',
+      award:           'var(--accent2)',
+      extracurricular: 'var(--danger)',
+    };
+
+    const container = document.getElementById('timelineContainer');
+
+    function renderTimeline(filter) {
+      container.querySelectorAll('.timeline-item').forEach(el => el.remove());
+
+      events.forEach((ev, i) => {
+        const visible = filter === 'all' || ev.cat === filter;
+        const item = document.createElement('div');
+        item.className = 'timeline-item' + (visible ? '' : ' hidden');
+        item.dataset.cat = ev.cat;
+        item.style.transitionDelay = (i * 0.06) + 's';
+        item.innerHTML = `
+          <div class="timeline-dot" style="background:${catColors[ev.cat]};box-shadow:0 0 0 3px ${catColors[ev.cat]}33"></div>
+          <div class="timeline-date">${ev.year}</div>
+          <div class="timeline-title">${ev.title}</div>
+          <div class="timeline-place"><span class="cat-dot ${ev.cat}"></span>${ev.place || ''}</div>
+          <div class="timeline-desc">${ev.desc}</div>
+          <div class="timeline-tags">${ev.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        `;
+        container.appendChild(item);
+      });
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.15 });
+
+      container.querySelectorAll('.timeline-item:not(.hidden)').forEach(el => io.observe(el));
+    }
+
+    document.querySelectorAll('.itl-filter').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.itl-filter').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        renderTimeline(this.dataset.cat);
+      });
+    });
+
+    renderTimeline('all');
+
+
+    /* ── NAV HIGHLIGHT ──────────────────────────────────────── */
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + e.target.id ? 'var(--text)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => navObserver.observe(s));
+  </script>
+</body>
+</html>
